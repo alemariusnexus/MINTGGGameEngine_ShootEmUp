@@ -167,7 +167,7 @@ void setupAudio() {
   playerHitAudio = createPlayerHitAudio();
   gameOverAudio = createGameOverAudio();
 
-  game.audio().setMute(true);
+  game.simpleAudio().setMute(true);
 }
 
 void setupPlayer() {
@@ -229,7 +229,7 @@ void onWeaponChanged() {
 }
 
 void onMuteChanged() {
-  game.audio().setMute(!game.audio().isMute());
+  game.simpleAudio().setMute(!game.simpleAudio().isMute());
 }
 
 void resetGame() {
@@ -242,7 +242,7 @@ void resetGame() {
 
     player.setPosition(playerStartX, playerStartY);
 
-    game.audio().playClip(backgroundAudio, AudioEngine::Priority::Background, true, true);
+    game.simpleAudio().playClip(backgroundAudio, SimpleAudioEngine::Priority::Background, true, true);
 }
 
 void gameSetup() {
@@ -306,7 +306,7 @@ void shootPlayerProjectile(float dt) {
     }
   }
 
-  game.audio().playClip(shootAudio);
+  game.simpleAudio().playClip(shootAudio);
 }
 
 void handleGameOver(float dt) {
@@ -617,10 +617,10 @@ void onCollision(const GameObjectCollision& coll) {
         playerInvincibleEnd = TimerGetTickcountMs() + 2000;
 
         if (isGameOver()) {
-          game.audio().stopClip(backgroundAudio);
-          game.audio().playClip(gameOverAudio);
+          game.simpleAudio().stopClip(backgroundAudio);
+          game.simpleAudio().playClip(gameOverAudio);
         } else {
-          game.audio().playClip(playerHitAudio);
+          game.simpleAudio().playClip(playerHitAudio);
         }
         return;
       }
@@ -637,7 +637,7 @@ void onCollision(const GameObjectCollision& coll) {
       } else {
         score += 10;
       }
-      game.audio().playClip(asteroidHitAudio);
+      game.simpleAudio().playClip(asteroidHitAudio);
       return;
     }
   }
