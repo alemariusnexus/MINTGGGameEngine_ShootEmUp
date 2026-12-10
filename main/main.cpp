@@ -106,18 +106,18 @@ void setupScreen() {
   LogInfo("Using draw scale to fit to screen: %.0fx", drawScale);
 #endif
 
-  game.setBackgroundColor(Color::BLACK);
-  game.setDrawScale(drawScale, drawScale);
+  game.display().getMainViewport()->setBackgroundColor(Color::BLACK);
+  game.display().getMainViewport()->setDrawScale(drawScale, drawScale);
 
   const auto viewAreaX = static_cast<int16_t>(std::round((screen.getWidth() - targetScreenWidth*drawScale) / 2));
   const auto viewAreaY = static_cast<int16_t>(std::round((screen.getHeight() - targetScreenHeight*drawScale) / 2));
   const auto viewAreaW = targetScreenWidth*drawScale;
   const auto viewAreaH = targetScreenHeight*drawScale;
 
-  game.setScreenOffset(viewAreaX, viewAreaY);
+  game.display().getMainViewport()->setScreenOffset(viewAreaX, viewAreaY);
   screen.setClipRegion(viewAreaX, viewAreaY, viewAreaW, viewAreaH);
 
-  game.setBackgroundSkipped(true);
+  game.display().getMainViewport()->setBackgroundSkipped(true);
 }
 
 void setupBitmaps() {
